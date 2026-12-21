@@ -3,8 +3,8 @@
     "title": "Design for a Better Life. | Portfolio"
   },
   "hero": {
-    "title": "Design\nfor a Better Life.",
-    "subtitle": "Explore my ideas, creations\nand design journey.",
+    "title": "Design DesignDesignDesignDesignDesign\nfor a Better Life.",
+    "subtitle": "Explore my ideas, creations\nand design journey.Explore my ideas, creations\nand design journey.Explore my ideas, creations\nand design journey.",
     "imageAlt": "Sculptural white geometric forms on a softly lit surface"
   },
   "about": {
@@ -53,6 +53,15 @@
       "desc": "A minimalist packaging study focusing on proportion, structure and subtle material expression.",
       "alt": "Two minimal white packaging boxes",
       "featured": true
+    },
+    {
+      "id": "wmxwyeajdhtfe",
+      "photo": "05",
+      "title": "tes02",
+      "category": "Graphic",
+      "desc": "tes02",
+      "alt": "tes02tes02tes02",
+      "featured": false
     }
   ],
   "footer": {
