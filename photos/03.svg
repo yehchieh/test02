@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="162 0 360 360">
+<defs><linearGradient id="dbg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b9b9bd"/><stop offset=".6" stop-color="#e2e2e3"/><stop offset="1" stop-color="#c7c8cb"/></linearGradient><linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#33383b"/><stop offset=".18" stop-color="#85898b"/><stop offset=".37" stop-color="#b7b8b9"/><stop offset=".64" stop-color="#54585b"/><stop offset="1" stop-color="#24282c"/></linearGradient><linearGradient id="handle"><stop stop-color="#1c2023"/><stop offset=".5" stop-color="#505457"/><stop offset="1" stop-color="#232629"/></linearGradient><radialGradient id="mouth"><stop stop-color="#161a1e"/><stop offset=".7" stop-color="#343b41"/><stop offset="1" stop-color="#6a747b"/></radialGradient></defs>
+<rect width="600" height="360" fill="url(#dbg)"/><g transform="translate(260 142) rotate(19)">
+<path d="M19 19C17 63 31 91 27 141L19 241 98 249 110 143Q115 102 133 62Z" fill="url(#handle)"/>
+<rect x="-43" y="-72" width="290" height="145" rx="67" fill="url(#metal)"/>
+<ellipse cx="-41" cy="0" rx="53" ry="73" fill="#222a30" stroke="#6d7b83" stroke-width="5"/>
+<ellipse cx="-43" cy="0" rx="46" ry="64" fill="url(#mouth)" stroke="#79a1bc" stroke-width="3"/>
+<ellipse cx="-42" cy="0" rx="24" ry="34" fill="#24292e"/>
+<rect x="30" y="110" width="13" height="37" rx="6" fill="#303438" stroke="#666a6b"/>
+</g></svg>

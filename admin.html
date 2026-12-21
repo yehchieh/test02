@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>作品集後台</title>
+<style>
+:root{--ink:#171717;--muted:#767676;--paper:#fafaf9;--panel:#f1f0ed;--line:#dededb;--dark:#2e2e2e;--ok:#3f6b4f;--warn:#9a5b2e;--err:#a23b32;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Avenir Next","Century Gothic",Futura,"PingFang TC","Noto Sans TC","Microsoft JhengHei",Arial,sans-serif;-webkit-font-smoothing:antialiased;font-size:14px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid #525252;outline-offset:2px}
+[hidden]{display:none!important}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:14px 22px;background:var(--dark);color:#fff}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.08em;font-size:13px;white-space:nowrap}
+.brand svg{width:34px;color:#e8e8e6}
+.status{font-size:12px;color:#c7c7c7;margin-left:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.status.dirty{color:#f0c79c}
+.top-actions{margin-left:auto;display:flex;gap:8px;align-items:center}
+.btn{border:1px solid #c9c9c5;background:transparent;border-radius:100px;padding:8px 15px;font-size:13px;white-space:nowrap;transition:background .2s,border-color .2s,opacity .2s}
+.btn:hover{background:#e6e6e2}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.topbar .btn{border-color:#6c6c6c;color:#fff}
+.topbar .btn:hover{background:#444}
+.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.primary:hover{background:#000}
+.topbar .btn.primary{background:#fafaf9;color:var(--ink);border-color:#fafaf9}
+.topbar .btn.primary:hover{background:#fff}
+.btn.small{padding:5px 11px;font-size:12px}
+.btn.danger{color:var(--err);border-color:#e0c3bf}
+.btn.danger:hover{background:#f6e9e7}
+.iconbtn{border:1px solid var(--line);background:#fff;border-radius:8px;width:32px;height:32px;display:grid;place-items:center;font-size:15px}
+.iconbtn:hover{background:#eeeeea}
+.iconbtn[disabled]{opacity:.35;cursor:not-allowed}
+
+/* layout */
+.layout{display:grid;grid-template-columns:minmax(380px,560px) 1fr;height:calc(100% - 60px)}
+.editor{overflow:auto;padding:22px 22px 80px;border-right:1px solid var(--line)}
+.preview{position:relative;background:#e9e8e4;display:flex;flex-direction:column;min-width:0}
+.preview-bar{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--panel);font-size:12px;color:var(--muted)}
+.preview-bar .seg{margin-left:auto;display:flex;border:1px solid #c9c9c5;border-radius:100px;overflow:hidden}
+.preview-bar .seg button{border:0;background:transparent;padding:5px 12px;font-size:12px}
+.preview-bar .seg button.on{background:var(--dark);color:#fff}
+.frame-wrap{flex:1;position:relative;overflow:hidden;padding:16px}
+.frame-box{position:absolute;left:16px;top:16px;border-radius:10px;overflow:hidden;box-shadow:0 8px 30px #0001;background:#fff}
+.frame-box iframe{border:0;display:block;background:#fff;transform-origin:0 0}
+
+/* sections */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.tab{border:1px solid #c9c9c5;border-radius:100px;background:transparent;padding:7px 14px;font-size:13px}
+.tab.on{background:var(--dark);color:#fff;border-color:var(--dark)}
+.pane h2{font-size:26px;font-weight:500;letter-spacing:-.02em;margin:4px 0 4px}
+.pane .lead{color:var(--muted);margin:0 0 20px;line-height:1.6}
+.field{display:block;margin-bottom:16px}
+.field>span{display:block;font-size:12px;letter-spacing:.06em;color:#555;margin-bottom:6px;font-weight:600}
+.field small{display:block;color:var(--muted);font-size:12px;margin-top:5px;line-height:1.5}
+input[type=text],input[type=url],input[type=email],input[type=password],select,textarea{width:100%;border:1px solid #cfcfcb;border-radius:8px;background:#fff;padding:9px 11px;line-height:1.45;transition:border-color .2s}
+input:focus,select:focus,textarea:focus{border-color:#777;outline:none}
+textarea{resize:vertical;min-height:70px}
+input.invalid{border-color:var(--err);background:#fdf6f5}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.check{display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;user-select:none}
+.check input{width:16px;height:16px;accent-color:var(--dark)}
+
+/* image picker */
+.imgpick{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center}
+.imgpick.wide{grid-template-columns:200px 1fr}
+.thumb{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#d5d3d3;border:1px solid var(--line)}
+.imgpick.wide .thumb{aspect-ratio:3.6}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .badge{position:absolute;left:6px;top:6px;background:#fafaf9ee;border-radius:100px;font-size:10px;padding:3px 7px;letter-spacing:.04em;color:var(--warn);font-weight:600}
+.photo-info{font-size:13px;line-height:1.6;color:#555}
+.photo-info code{display:inline-block;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:2px 8px;font-size:13px;color:var(--ink);font-weight:600;letter-spacing:.02em}
+.photo-info .miss{color:var(--warn)}
+a.btn{display:inline-block;text-decoration:none;color:inherit}a.btn.primary{color:#fff}
+.thumb.missing img{display:none}
+.thumb.missing:after{content:"找不到照片";position:absolute;inset:0;display:grid;place-items:center;font-size:12px;color:#777}
+.photo-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.folder-card{border:1px solid var(--line);background:#fff;border-radius:14px;padding:16px 18px;margin-bottom:22px;font-size:13px;line-height:1.7;color:#555}
+.folder-card h3{margin:0 0 6px;font-size:15px;color:var(--ink);font-weight:600}
+.folder-card ol{margin:6px 0 10px;padding-left:20px}
+.folder-card code{background:var(--panel);border-radius:4px;padding:1px 6px;font-size:12px;color:var(--ink)}
+.drop{border:1.5px dashed #bdbdb8;border-radius:10px;padding:12px;text-align:center;color:var(--muted);font-size:12px;line-height:1.5;transition:background .2s,border-color .2s}
+.drop.over{background:#eeeeea;border-color:#777}
+.drop .btn{margin-bottom:6px}
+
+/* work cards */
+.work-list{display:flex;flex-direction:column;gap:14px}
+.wcard{border:1px solid var(--line);background:#fff;border-radius:14px;padding:16px;animation:in .35s var(--ease) both}
+.wcard-head{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.wnum{font-size:12px;letter-spacing:.1em;font-weight:600;color:#555}
+.wcard-head .spacer{flex:1}
+.wcard .imgpick{margin-bottom:14px}
+.featured-note{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--panel);border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:13px;color:#555}
+.featured-note b{color:var(--ink)}
+.featured-note.warn{color:var(--warn)}
+.cat-list{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.cat-row{display:flex;gap:8px;align-items:center}
+.cat-row input{flex:1}
+.cat-row .count{font-size:12px;color:var(--muted);width:58px;text-align:right;white-space:nowrap}
+
+/* github settings */
+details.gh{border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:22px}
+details.gh summary{cursor:pointer;padding:14px 16px;font-weight:600;display:flex;align-items:center;gap:10px;list-style:none}
+details.gh summary::-webkit-details-marker{display:none}
+details.gh summary:after{content:"▾";margin-left:auto;color:var(--muted);transition:transform .25s}
+details.gh[open] summary:after{transform:rotate(180deg)}
+.dot{width:9px;height:9px;border-radius:50%;background:#bbb;flex:none}
+.dot.ok{background:var(--ok)}.dot.err{background:var(--err)}
+.gh-body{padding:0 16px 16px}
+.help{background:var(--panel);border-radius:10px;padding:12px 14px;font-size:12.5px;line-height:1.7;color:#555;margin-bottom:14px}
+.help ol{margin:4px 0 0;padding-left:20px}
+.help code{background:#e4e3df;border-radius:4px;padding:1px 5px;font-size:12px}
+.gh-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.gh-msg{font-size:12px;color:var(--muted)}
+.gh-msg.ok{color:var(--ok)}.gh-msg.err{color:var(--err)}
+
+/* toast & modal */
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--dark);color:#fff;padding:11px 18px;border-radius:100px;font-size:13px;opacity:0;pointer-events:none;transition:.35s var(--ease);z-index:50;max-width:calc(100% - 40px)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.err{background:var(--err)}
+dialog.publish{border:0;border-radius:16px;padding:0;width:min(480px,calc(100% - 32px));background:var(--paper);box-shadow:0 25px 90px #0004}
+dialog.publish::backdrop{background:#17171799;backdrop-filter:blur(4px)}
+.pub-body{padding:26px}
+.pub-body h3{margin:0 0 6px;font-size:22px;font-weight:500}
+.pub-steps{list-style:none;padding:0;margin:16px 0;display:flex;flex-direction:column;gap:7px;max-height:240px;overflow:auto}
+.pub-steps li{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.45}
+.pub-steps li:before{content:"○";color:#aaa;flex:none;width:14px}
+.pub-steps li.run:before{content:"◐";color:var(--ink);animation:spin 1s linear infinite;display:inline-block}
+.pub-steps li.done:before{content:"✓";color:var(--ok)}
+.pub-steps li.fail:before{content:"✕";color:var(--err)}
+.pub-result{font-size:13px;line-height:1.6;color:#555}
+.pub-result a{color:var(--ink);text-decoration:underline}
+.pub-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr;height:auto}
+  .editor{border-right:0}
+  .preview{height:80vh;border-top:1px solid var(--line)}
+  .topbar{flex-wrap:wrap}
+  .status{order:3;width:100%;margin-left:0}
+}
+@media(max-width:520px){.row{grid-template-columns:1fr}.imgpick,.imgpick.wide{grid-template-columns:1fr}.imgpick .thumb{max-width:180px}.imgpick.wide .thumb{max-width:none}.top-actions .btn:not(.primary){padding:7px 11px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><svg viewBox="0 0 76 39"><path fill="currentColor" d="M2 38C2 15 16 1 38 1V12C38 28 22 38 2 38ZM40 38V23C40 9 52 1 75 1V38Z"/></svg>作品集後台</div>
+  <span class="status" id="status">載入中…</span>
+  <div class="top-actions">
+    <button class="btn" id="btn-export" title="下載目前文字內容當備份">匯出備份</button>
+    <button class="btn" id="btn-import" title="從備份檔還原">匯入</button>
+    <input type="file" id="import-file" accept="application/json,.json" hidden>
+    <button class="btn primary" id="btn-publish">發布到網站</button>
+  </div>
+</header>
+
+<div class="layout">
+<section class="editor" aria-label="編輯內容">
+
+  <details class="gh" id="gh">
+    <summary><span class="dot" id="gh-dot"></span><span id="gh-summary">GitHub 連線設定</span></summary>
+    <div class="gh-body">
+      <div class="help">
+        後台會把文字修改直接存進你的 GitHub repo，GitHub Pages 約 1 分鐘後自動更新網站。第一次使用請建立一組只限這個 repo 的金鑰：
+        <ol>
+          <li>GitHub → 右上頭像 → <b>Settings</b> → <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b></li>
+          <li>Repository access 選 <b>Only select repositories</b>，只勾這個網站的 repo</li>
+          <li>Permissions → Repository permissions → <b>Contents</b> 設為 <b>Read and write</b></li>
+          <li>產生後複製 token（<code>github_pat_…</code>）貼到下方</li>
+        </ol>
+      </div>
+      <div class="row">
+        <label class="field"><span>帳號（owner）</span><input type="text" id="gh-owner" placeholder="your-name" autocomplete="off" spellcheck="false"></label>
+        <label class="field"><span>Repo 名稱</span><input type="text" id="gh-repo" placeholder="portfolio" autocomplete="off" spellcheck="false"></label>
+      </div>
+      <div class="row">
+        <label class="field"><span>分支（branch）</span><input type="text" id="gh-branch" placeholder="main" autocomplete="off" spellcheck="false"></label>
+        <label class="field"><span>網站資料夾</span><input type="text" id="gh-dir" placeholder="留空＝repo 根目錄" autocomplete="off" spellcheck="false"><small>網站放在 docs 資料夾就填 <code>docs</code></small></label>
+      </div>
+      <label class="field"><span>Token</span><input type="password" id="gh-token" placeholder="github_pat_…" autocomplete="off" spellcheck="false"></label>
+      <label class="check" style="margin-bottom:14px"><input type="checkbox" id="gh-remember"> 在這台電腦記住 token（公用電腦請勿勾選）</label>
+      <div class="gh-actions">
+        <button class="btn small primary" id="gh-test">連線並載入內容</button>
+        <button class="btn small" id="gh-forget">清除 token</button>
+        <span class="gh-msg" id="gh-msg"></span>
+      </div>
+    </div>
+  </details>
+
+  <div class="folder-card" id="folder-card">
+    <h3>照片怎麼更新</h3>
+    所有照片都放在網站的 <code>photos</code> 資料夾，用<b>固定檔名</b>對應：主視覺是 <code>hero</code>，作品是 <code>01</code>、<code>02</code>、<code>03</code>…（每件作品的檔名顯示在「作品」分頁）。
+    <ol>
+      <li>把新照片改成對應的檔名，例如 <code>03.jpg</code></li>
+      <li>按下方「上傳照片到資料夾」，把檔案拖進 GitHub 頁面 → 按綠色的 <b>Commit changes</b></li>
+      <li>同名檔案會直接取代舊照片，1～2 分鐘後網站更新</li>
+    </ol>
+    支援 jpg、png、webp、svg。同一個編號只留一個檔案（例如換成 <code>03.jpg</code> 後，把舊的 <code>03.svg</code> 刪掉）。建議照片長邊 2000px 以內。
+    <div class="photo-tools"><a class="btn small primary" id="open-upload" target="_blank" rel="noopener">上傳照片到資料夾 ↗</a><a class="btn small" id="open-folder" target="_blank" rel="noopener">查看資料夾 ↗</a><button class="btn small" id="reload-photos" type="button">重新整理照片</button></div>
+    <small id="folder-hint" style="display:block;color:#999;margin-top:6px"></small>
+  </div>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab on" data-tab="hero" role="tab">首頁</button>
+    <button class="tab" data-tab="works" role="tab">作品</button>
+    <button class="tab" data-tab="about" role="tab">About</button>
+    <button class="tab" data-tab="contact" role="tab">聯絡與頁尾</button>
+  </nav>
+
+  <div class="pane" data-pane="hero">
+    <h2>首頁</h2>
+    <p class="lead">網站最上方的大標、副標與主視覺圖。</p>
+    <label class="field"><span>大標</span><textarea data-k="hero.title" rows="2"></textarea><small>按 Enter 換行，網站上也會在同一處斷行。</small></label>
+    <label class="field"><span>副標</span><textarea data-k="hero.subtitle" rows="2"></textarea></label>
+    <div class="field"><span>主視覺圖</span>
+      <div class="imgpick wide" id="hero-photo"></div>
+      <small>建議橫幅比例（約 3.6 : 1 或更寬），重點放在右半邊；左半邊會被文字覆蓋。</small>
+    </div>
+    <label class="field"><span>主視覺圖說明（給螢幕閱讀器）</span><input type="text" data-k="hero.imageAlt"></label>
+    <label class="field"><span>瀏覽器分頁標題</span><input type="text" data-k="site.title"></label>
+  </div>
+
+  <div class="pane" data-pane="works" hidden>
+    <h2>作品</h2>
+    <p class="lead">每件作品對應 photos 資料夾裡的一個檔名，換照片＝替換那個檔案。照片在網站上會裁成正方形（取中間）。勾選「首頁精選」的作品會出現在首頁的 SELECTED WORKS，其餘作品在 VIEW ALL 裡。</p>
+    <div class="featured-note" id="featured-note"></div>
+    <div class="work-list" id="work-list"></div>
+    <div style="margin:16px 0 34px"><button class="btn primary" id="add-work">＋ 新增作品</button></div>
+    <h2 style="font-size:20px">分類</h2>
+    <p class="lead">出現在 VIEW ALL 的篩選按鈕。改名會同步更新使用這個分類的作品；沒有作品的分類不會顯示在網站上。</p>
+    <div class="cat-list" id="cat-list"></div>
+    <button class="btn small" id="add-cat">＋ 新增分類</button>
+  </div>
+
+  <div class="pane" data-pane="about" hidden>
+    <h2>About</h2>
+    <p class="lead">點選網站上的 ABOUT 時展開的介紹。</p>
+    <label class="field"><span>標題</span><input type="text" data-k="about.title"></label>
+    <label class="field"><span>內文</span><textarea data-k="about.body" rows="9"></textarea><small>空一行＝新的段落。</small></label>
+  </div>
+
+  <div class="pane" data-pane="contact" hidden>
+    <h2>聯絡與頁尾</h2>
+    <p class="lead">頁尾的文字與三個聯絡按鈕。留空的連結，網站上點了會顯示「尚未設定」。</p>
+    <label class="field"><span>Instagram 網址</span><input type="url" data-k="contact.instagram" data-valid="https" placeholder="https://www.instagram.com/…"></label>
+    <label class="field"><span>Behance 網址</span><input type="url" data-k="contact.behance" data-valid="https" placeholder="https://www.behance.net/…"></label>
+    <label class="field"><span>Email</span><input type="email" data-k="contact.email" data-valid="email" placeholder="you@example.com"></label>
+    <div class="row">
+      <label class="field"><span>頁尾標題</span><input type="text" data-k="footer.heading"></label>
+      <label class="field"><span>頁尾文字</span><input type="text" data-k="footer.text"></label>
+    </div>
+  </div>
+</section>
+
+<section class="preview" aria-label="即時預覽">
+  <div class="preview-bar"><span>即時預覽（尚未發布）</span>
+    <div class="seg"><button class="on" data-size="desktop">桌機</button><button data-size="mobile">手機</button></div>
+  </div>
+  <div class="frame-wrap" id="frame-wrap"><div class="frame-box" id="frame-box"><iframe id="frame" title="網站預覽" src="index.html?preview=1"></iframe></div></div>
+</section>
+</div>
+
+<dialog class="publish" id="pub">
+  <div class="pub-body">
+    <h3 id="pub-title">發布中…</h3>
+    <div class="pub-result" id="pub-sub">請勿關閉視窗。</div>
+    <ul class="pub-steps" id="pub-steps"></ul>
+    <div class="pub-result" id="pub-result"></div>
+    <div class="pub-actions"><button class="btn primary" id="pub-close" disabled>關閉</button></div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(()=>{
+"use strict";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const EXTS=["jpg","JPG","jpeg","JPEG","png","PNG","webp","svg"];
+let C=null,saved="",previewTimer=0,previewReady=false,focusSection=null,photoNonce=Date.now();
+
+/* ===== utils ===== */
+const clone=o=>JSON.parse(JSON.stringify(o));
+const get=(o,k)=>k.split(".").reduce((a,p)=>a==null?a:a[p],o);
+function set(o,k,v){const ps=k.split(".");let a=o;ps.slice(0,-1).forEach(p=>{if(typeof a[p]!=="object"||a[p]===null)a[p]={};a=a[p]});a[ps.at(-1)]=v}
+const uid=()=>"w"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const pad=n=>String(n).padStart(2,"0");
+function toast(msg,err){const t=$("#toast");t.textContent=msg;t.className="toast show"+(err?" err":"");clearTimeout(toast.t);toast.t=setTimeout(()=>t.className="toast",err?5200:2600)}
+const utf8ToB64=str=>{const b=new TextEncoder().encode(str);let s="";for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(s)};
+const b64ToUtf8=b64=>new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g,"")),c=>c.charCodeAt(0)));
+const isHttps=v=>/^https:\/\/[^\s]+\.[^\s]+/i.test(v);
+const isEmail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+function nextPhoto(){const used=new Set(C.works.map(w=>String(w.photo||"")));let n=1;while(used.has(pad(n)))n++;return pad(n)}
+function normalize(c){c=c&&typeof c==="object"?c:{};c.site=c.site||{};c.hero=c.hero||{};c.about=c.about||{};c.footer=c.footer||{};c.contact=c.contact||{};
+  c.categories=Array.isArray(c.categories)?c.categories.map(String):[];c.works=Array.isArray(c.works)?c.works:[];
+  const used=new Set(c.works.map(w=>w.photo).filter(Boolean));let n=1;
+  c.works.forEach(w=>{w.id=w.id||uid();w.featured=!!w.featured;if(!w.photo){while(used.has(pad(n)))n++;w.photo=pad(n);used.add(w.photo)}delete w.image});
+  delete c.hero.image;return c}
+const serialize=()=>JSON.stringify(C,null,2)+"\n";
+function isDirty(){return!!C&&serialize()!==saved}
+
+/* ===== dirty state ===== */
+function markDirty(){const d=isDirty(),s=$("#status");s.classList.toggle("dirty",d);s.textContent=d?"● 有尚未發布的文字修改":"已與網站同步";schedulePreview()}
+window.addEventListener("beforeunload",e=>{if(isDirty()){e.preventDefault();e.returnValue=""}});
+
+/* ===== photos (read-only, from the photos folder) ===== */
+function ghRawBase(){const g=cfg();return g.owner&&g.repo?`https://raw.githubusercontent.com/${encodeURIComponent(g.owner)}/${encodeURIComponent(g.repo)}/${encodeURIComponent(g.branch||"main")}/${g.dir?g.dir+"/":""}`:""}
+function photoCandidates(key){key=String(key||"").trim();if(!key)return[];const names=/\.[a-z0-9]{2,5}$/i.test(key)?[key]:EXTS.map(e=>key+"."+e);
+  const bases=[""];const raw=ghRawBase();if(raw)bases.unshift(raw); // GitHub 上的最新檔案優先（不用等 Pages 部署）
+  return bases.flatMap(b=>names.map(n=>({src:b+"photos/"+n+"?t="+photoNonce,name:n})))}
+function showPhoto(thumb,key,infoEl){
+  const im=thumb.querySelector("img"),list=photoCandidates(key);let i=0;thumb.classList.remove("missing");
+  const done=ok=>{infoEl.replaceChildren();const c=document.createElement("code");c.textContent="photos/"+(ok?list[i].name:key+".jpg");infoEl.append("檔名 ",c);
+    if(!ok){thumb.classList.add("missing");const m=document.createElement("div");m.className="miss";m.textContent="資料夾裡還沒有這張照片，請上傳檔名為 "+key+".jpg（或 .png / .webp）的照片";infoEl.append(m)}};
+  im.onload=()=>done(true);im.onerror=()=>{i++;if(i<list.length)im.src=list[i].src;else{im.onerror=null;im.removeAttribute("src");done(false)}};
+  if(list.length)im.src=list[0].src;else done(false);
+}
+function buildPhoto(host,key){host.replaceChildren();const th=document.createElement("div");th.className="thumb";const im=document.createElement("img");im.alt="";th.append(im);
+  const info=document.createElement("div");info.className="photo-info";host.append(th,info);showPhoto(th,key,info)}
+function folderLinks(){const g=cfg(),ok=g.owner&&g.repo,base=ok?`https://github.com/${encodeURIComponent(g.owner)}/${encodeURIComponent(g.repo)}`:"",path=(g.dir?g.dir+"/":"")+"photos";
+  [["#open-upload",`${base}/upload/${encodeURIComponent(g.branch)}/${path}`],["#open-folder",`${base}/tree/${encodeURIComponent(g.branch)}/${path}`]].forEach(([sel,url])=>{const a=$(sel);if(ok)a.href=url;else a.removeAttribute("href");a.style.opacity=ok?"":".45"});
+  $("#folder-hint").textContent=ok?"":"先在上方「GitHub 連線設定」填好帳號和 repo，按鈕就能使用。"}
+["#open-upload","#open-folder"].forEach(s=>$(s).addEventListener("click",e=>{if(!$(s).href){e.preventDefault();$("#gh").open=true;$("#gh-owner").focus()}}));
+$("#reload-photos").onclick=()=>{photoNonce=Date.now();renderPhotos();sendPreview(true);toast("已重新讀取 photos 資料夾")};
+function renderPhotos(){buildPhoto($("#hero-photo"),"hero");$$(".wcard").forEach(card=>{const w=C.works.find(x=>x.id===card.dataset.id);if(w)buildPhoto(card.querySelector(".imgpick"),w.photo)})}
+
+/* ===== simple fields ===== */
+function bindFields(){
+  $$("[data-k]").forEach(el=>{const k=el.dataset.k;el.value=get(C,k)??"";
+    el.oninput=()=>{set(C,k,el.value);validate(el);markDirty()};
+    el.onfocus=()=>{focusSection={about:"about",contact:"contact",footer:"contact",hero:"home",site:"home"}[k.split(".")[0]]||null;schedulePreview()};
+    validate(el)});
+  buildPhoto($("#hero-photo"),"hero");
+}
+function validate(el){const v=el.value.trim(),t=el.dataset.valid;if(!t)return true;const ok=!v||(t==="https"?isHttps(v):isEmail(v));el.classList.toggle("invalid",!ok);el.title=ok?"":(t==="https"?"網址需以 https:// 開頭":"Email 格式不正確");return ok}
+
+/* ===== works ===== */
+function renderWorks(){
+  const list=$("#work-list");list.replaceChildren();
+  C.works.forEach((w,i)=>{
+    const card=document.createElement("article");card.className="wcard";card.dataset.id=w.id;
+    const head=document.createElement("div");head.className="wcard-head";
+    const num=document.createElement("span");num.className="wnum";const label=()=>num.textContent=pad(i+1)+" / "+(w.title||"未命名作品").toUpperCase();label();
+    const sp=document.createElement("span");sp.className="spacer";
+    const up=iconBtn("↑","往前移",i===0,()=>move(i,-1)),dn=iconBtn("↓","往後移",i===C.works.length-1,()=>move(i,1));
+    const del=document.createElement("button");del.className="btn small danger";del.textContent="刪除";
+    del.onclick=()=>{if(confirm(`確定要刪除「${w.title||"未命名作品"}」嗎？（發布後才會從網站移除；照片檔 photos/${w.photo} 不會被刪除）`)){C.works.splice(i,1);renderWorks();markDirty()}};
+    head.append(num,sp,up,dn,del);
+    const pick=document.createElement("div");pick.className="imgpick";buildPhoto(pick,w.photo);
+    const title=field("作品名稱","text",w.title,v=>{w.title=v;label()});
+    const catWrap=document.createElement("label");catWrap.className="field";const cs=document.createElement("span");cs.textContent="分類";catWrap.append(cs);
+    const sel=document.createElement("select");const opts=[...C.categories];if(w.category&&!opts.includes(w.category))opts.push(w.category);
+    sel.append(new Option("（不分類）",""),...opts.map(c=>new Option(c,c)));sel.value=w.category||"";sel.onchange=()=>{w.category=sel.value;renderCats();markDirty()};catWrap.append(sel);
+    const row=document.createElement("div");row.className="row";row.append(title,catWrap);
+    const desc=field("作品說明","textarea",w.desc,v=>w.desc=v);
+    const alt=field("照片說明（給螢幕閱讀器）","text",w.alt,v=>w.alt=v);
+    const feat=document.createElement("label");feat.className="check";const cb=document.createElement("input");cb.type="checkbox";cb.checked=!!w.featured;cb.onchange=()=>{w.featured=cb.checked;updateFeaturedNote();markDirty()};feat.append(cb," 首頁精選（顯示在 SELECTED WORKS）");
+    card.append(head,pick,row,desc,alt,feat);
+    card.addEventListener("focusin",()=>{if(focusSection!=="works"){focusSection="works";schedulePreview()}});
+    list.append(card);
+  });
+  if(!C.works.length){const p=document.createElement("p");p.className="lead";p.textContent="目前沒有作品，按下方「新增作品」開始。";list.append(p)}
+  updateFeaturedNote();renderCats();
+}
+function iconBtn(t,label,dis,fn){const b=document.createElement("button");b.className="iconbtn";b.type="button";b.textContent=t;b.title=label;b.setAttribute("aria-label",label);b.disabled=dis;b.onclick=fn;return b}
+function field(label,type,val,onv){const l=document.createElement("label");l.className="field";const s=document.createElement("span");s.textContent=label;const el=document.createElement(type==="textarea"?"textarea":"input");if(type!=="textarea")el.type=type;else el.rows=3;el.value=val||"";el.oninput=()=>{onv(el.value);markDirty()};l.append(s,el);return l}
+function move(i,d){const j=i+d;if(j<0||j>=C.works.length)return;[C.works[i],C.works[j]]=[C.works[j],C.works[i]];renderWorks();markDirty();const b=$$(".wcard")[j]?.querySelectorAll(".iconbtn")[d<0?0:1];if(b&&!b.disabled)b.focus()}
+function updateFeaturedNote(){const n=C.works.filter(w=>w.featured).length,el=$("#featured-note");el.classList.toggle("warn",n===0||n%4!==0);el.replaceChildren();const t=document.createElement("span");
+  if(n===0)t.textContent="目前沒有勾選精選，首頁會自動顯示前 4 件作品。";
+  else{t.append("首頁精選 ");const b=document.createElement("b");b.textContent=n+" 件";t.append(b,n%4===0?"，排版剛好整齊。":"。桌機一排 4 件，建議勾選 4 或 8 件。")}
+  const c=document.createElement("span");c.style.color="#999";c.textContent="共 "+C.works.length+" 件作品";el.append(t,c)}
+$("#add-work").onclick=()=>{const ph=nextPhoto();C.works.push({id:uid(),photo:ph,title:"",category:C.categories[0]||"",desc:"",alt:"",featured:false});renderWorks();markDirty();
+  const last=$$(".wcard").at(-1);last.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>last.querySelector("input[type=text]")?.focus({preventScroll:true}),350);toast(`新作品的照片檔名是 ${ph}，請把照片上傳成 photos/${ph}.jpg`)};
+
+/* ===== categories ===== */
+function renderCats(){const box=$("#cat-list");box.replaceChildren();
+  C.categories.forEach((c,i)=>{const row=document.createElement("div");row.className="cat-row";const inp=document.createElement("input");inp.type="text";inp.value=c;inp.setAttribute("aria-label","分類名稱");let old=c;
+    inp.onchange=()=>{const v=inp.value.trim();if(!v){inp.value=old;return}if(v!==old&&C.categories.includes(v)){toast("已經有這個分類了",true);inp.value=old;return}C.categories[i]=v;C.works.forEach(w=>{if(w.category===old)w.category=v});old=v;renderWorks();markDirty()};
+    const n=C.works.filter(w=>w.category===c).length;const cnt=document.createElement("span");cnt.className="count";cnt.textContent=n+" 件";
+    const del=iconBtn("×","刪除分類",false,()=>{if(n&&!confirm(`有 ${n} 件作品使用「${c}」，刪除後這些作品會變成不分類。確定刪除？`))return;C.categories.splice(i,1);C.works.forEach(w=>{if(w.category===c)w.category=""});renderWorks();markDirty()});
+    row.append(inp,cnt,del);box.append(row)})}
+$("#add-cat").onclick=()=>{let n="New category",k=2;while(C.categories.includes(n))n="New category "+k++;C.categories.push(n);renderWorks();markDirty();$$("#cat-list input").at(-1).select()};
+
+/* ===== tabs ===== */
+$$(".tab").forEach(t=>t.onclick=()=>{$$(".tab").forEach(x=>x.classList.toggle("on",x===t));$$(".pane").forEach(p=>p.hidden=p.dataset.pane!==t.dataset.tab);focusSection={hero:"home",works:"works",about:"about",contact:"contact"}[t.dataset.tab];schedulePreview()});
+
+/* ===== preview ===== */
+const frame=$("#frame");
+function schedulePreview(){clearTimeout(previewTimer);previewTimer=setTimeout(()=>sendPreview(),200)}
+function sendPreview(reloadPhotos){if(!C)return;if(reloadPhotos){previewReady=false;frame.src="index.html?preview=1&t="+photoNonce;return}if(!previewReady||!frame.contentWindow)return;
+  frame.contentWindow.postMessage({type:"portfolio-preview",content:clone(C),focus:focusSection},location.origin==="null"?"*":location.origin);focusSection=null}
+window.addEventListener("message",e=>{if(e.source===frame.contentWindow&&e.data&&e.data.type==="portfolio-ready"){previewReady=true;sendPreview()}});
+let pvMode="desktop";
+function fitPreview(){const wrap=$("#frame-wrap"),box=$("#frame-box"),W=wrap.clientWidth-32,H=wrap.clientHeight-32;if(W<=0||H<=0)return;
+  const vw=pvMode==="desktop"?1440:390,s=Math.min(1,W/vw),bw=Math.round(vw*s);
+  frame.style.width=vw+"px";frame.style.height=Math.round(H/s)+"px";frame.style.transform=`scale(${s})`;box.style.width=bw+"px";box.style.height=H+"px";box.style.left=Math.round(16+(W-bw)/2)+"px"}
+new ResizeObserver(fitPreview).observe($("#frame-wrap"));
+$$(".seg button").forEach(b=>b.onclick=()=>{$$(".seg button").forEach(x=>x.classList.toggle("on",x===b));pvMode=b.dataset.size;fitPreview()});
+
+/* ===== GitHub ===== */
+const CFG_KEY="portfolio-admin-gh",TOKEN_KEY="portfolio-admin-token";
+function store(){try{return localStorage}catch(e){return null}}
+function sstore(){try{return sessionStorage}catch(e){return null}}
+function cfg(){return{owner:$("#gh-owner").value.trim(),repo:$("#gh-repo").value.trim(),branch:$("#gh-branch").value.trim()||"main",dir:$("#gh-dir").value.trim().replace(/^\/+|\/+$/g,""),token:$("#gh-token").value.trim()}}
+function loadCfg(){let s={};try{s=JSON.parse(store()?.getItem(CFG_KEY)||"{}")}catch(e){}
+  if(!s.owner&&/\.github\.io$/i.test(location.hostname)){s.owner=location.hostname.split(".")[0];const seg=location.pathname.split("/").filter(Boolean);s.repo=seg.length>1?seg[0]:location.hostname;s.dir=seg.length>2?seg.slice(1,-1).join("/"):""}
+  $("#gh-owner").value=s.owner||"";$("#gh-repo").value=s.repo||"";$("#gh-branch").value=s.branch||"main";$("#gh-dir").value=s.dir||"";
+  const remembered=store()?.getItem(TOKEN_KEY);$("#gh-token").value=remembered||sstore()?.getItem(TOKEN_KEY)||"";$("#gh-remember").checked=!!remembered;folderLinks()}
+function saveCfg(){const g=cfg();try{store()?.setItem(CFG_KEY,JSON.stringify({owner:g.owner,repo:g.repo,branch:g.branch,dir:g.dir}))}catch(e){}
+  try{if($("#gh-remember").checked){store()?.setItem(TOKEN_KEY,g.token);sstore()?.removeItem(TOKEN_KEY)}else{store()?.removeItem(TOKEN_KEY);if(g.token)sstore()?.setItem(TOKEN_KEY,g.token)}}catch(e){}folderLinks()}
+["#gh-owner","#gh-repo","#gh-branch","#gh-dir","#gh-token"].forEach(s=>$(s).addEventListener("change",()=>{saveCfg();setGh("",null)}));
+$("#gh-remember").addEventListener("change",saveCfg);
+$("#gh-forget").onclick=()=>{$("#gh-token").value="";$("#gh-remember").checked=false;saveCfg();setGh("token 已清除",null)};
+function setGh(msg,state){const m=$("#gh-msg");m.textContent=msg;m.className="gh-msg"+(state===true?" ok":state===false?" err":"");$("#gh-dot").className="dot"+(state===true?" ok":state===false?" err":"");const g=cfg();$("#gh-summary").textContent=state===true?`已連線：${g.owner}/${g.repo}`:"GitHub 連線設定"}
+function apiPath(g,p){const full=((g.dir?g.dir+"/":"")+p).split("/").filter(Boolean).map(encodeURIComponent).join("/");return`https://api.github.com/repos/${encodeURIComponent(g.owner)}/${encodeURIComponent(g.repo)}/contents/${full}`}
+async function gh(g,method,p,body){
+  const url=apiPath(g,p)+(method==="GET"?`?ref=${encodeURIComponent(g.branch)}`:"");let r;
+  try{r=await fetch(url,{method,headers:{"Accept":"application/vnd.github+json","Authorization":"Bearer "+g.token,"X-GitHub-Api-Version":"2022-11-28",...(body?{"Content-Type":"application/json"}:{})},body:body?JSON.stringify(body):undefined,cache:"no-store"})}catch(e){throw new Error("連不上 GitHub，請檢查網路")}
+  if(r.ok)return r.status===204?null:r.json();
+  let detail="";try{detail=(await r.json()).message||""}catch(e){}
+  const err=new Error(r.status===401?"Token 無效或已過期，請重新建立":r.status===403?"Token 沒有寫入權限（Contents 需設為 Read and write）":r.status===404?(method==="GET"?"找不到檔案或 repo，請檢查帳號、repo、分支與資料夾":"找不到 repo 或分支，或 token 沒有這個 repo 的權限"):(r.status===409||(r.status===422&&/sha/i.test(detail)))?"網站內容在別處被修改過，請先重新載入再發布":`GitHub 回應錯誤 ${r.status}${detail?"："+detail:""}`);
+  err.status=r.status;throw err}
+function needGh(){const g=cfg();if(!g.owner||!g.repo||!g.token){$("#gh").open=true;setGh("請先填好帳號、repo 和 token",false);$(!g.owner?"#gh-owner":!g.repo?"#gh-repo":"#gh-token").focus();return null}return g}
+async function loadFromGitHub(){const g=needGh();if(!g)return false;saveCfg();setGh("連線中…",null);
+  try{const f=await gh(g,"GET","content.json");setContent(JSON.parse(b64ToUtf8(f.content)),true);setGh("已連線，內容已載入",true);toast("已從 GitHub 載入最新內容");return true}
+  catch(e){setGh(e.message,false);return false}}
+$("#gh-test").onclick=()=>{if(isDirty()&&!confirm("重新載入會放棄尚未發布的修改，確定嗎？"))return;loadFromGitHub()};
+
+/* ===== publish (text only) ===== */
+const pub=$("#pub");
+$("#btn-publish").onclick=async()=>{
+  if(!C)return;
+  const bad=$$("[data-valid]").filter(el=>!validate(el));if(bad.length){$$(".tab").find(t=>t.dataset.tab==="contact").click();bad[0].focus();toast("聯絡連結格式不正確，請修正後再發布",true);return}
+  const g=needGh();if(!g)return;saveCfg();
+  const json=serialize();if(json===saved){toast("沒有需要發布的修改（換照片請直接上傳到 photos 資料夾）");return}
+  $("#pub-steps").replaceChildren();$("#pub-result").replaceChildren();$("#pub-title").textContent="發布中…";$("#pub-sub").textContent="請勿關閉視窗。";$("#pub-close").disabled=true;pub.showModal();
+  const btn=$("#btn-publish");btn.disabled=true;const li=document.createElement("li");li.textContent="更新網站內容 content.json";li.className="run";$("#pub-steps").append(li);
+  try{let sha;try{sha=(await gh(g,"GET","content.json")).sha}catch(e){if(e.status!==404)throw e}
+    await gh(g,"PUT","content.json",{message:"Update portfolio content",content:utf8ToB64(json),branch:g.branch,...(sha?{sha}:{})});li.className="done";
+    saved=json;markDirty();setGh("已連線",true);$("#pub-title").textContent="發布完成 ✓";$("#pub-sub").textContent="";
+    const r=$("#pub-result");r.append("GitHub Pages 通常需要 1～2 分鐘重新部署，之後重新整理網站就會看到新內容。");
+    const site=siteUrl(g);if(site){r.append(document.createElement("br"));const a=document.createElement("a");a.href=site;a.target="_blank";a.rel="noopener";a.textContent="打開網站 ↗";r.append(a)}
+  }catch(e){li.className="fail";$("#pub-title").textContent="發布沒有完成";$("#pub-sub").textContent="";$("#pub-result").textContent=e.message;setGh(e.message,false)}
+  finally{$("#pub-close").disabled=false;btn.disabled=false;$("#pub-close").focus()}};
+$("#pub-close").onclick=()=>pub.close();
+pub.addEventListener("cancel",e=>{if($("#pub-close").disabled)e.preventDefault()});
+function siteUrl(g){if(/\.github\.io$/i.test(location.hostname))return new URL("./",location.href).href;const user=g.owner.toLowerCase();return g.repo.toLowerCase()===user+".github.io"?`https://${user}.github.io/`:`https://${user}.github.io/${encodeURIComponent(g.repo)}/`}
+
+/* ===== export / import ===== */
+$("#btn-export").onclick=()=>{const blob=new Blob([serialize()],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);const d=new Date();a.download=`content-backup-${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$("#btn-import").onclick=()=>$("#import-file").click();
+$("#import-file").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{const c=JSON.parse(await f.text());if(!c||typeof c!=="object"||!("works" in c))throw 0;if(!confirm("用這個備份取代目前的文字內容嗎？（發布後才會更新網站）"))return;setContent(c,false);toast("已匯入，確認無誤後按「發布到網站」")}catch(err){toast("這不是有效的作品集備份檔",true)}};
+
+/* ===== boot ===== */
+function setContent(c,asSaved){C=normalize(c);if(asSaved)saved=serialize();bindFields();renderWorks();markDirty()}
+async function boot(){loadCfg();const g=cfg();
+  if(g.owner&&g.repo&&g.token&&await loadFromGitHub())return;
+  try{const r=await fetch("content.json?v="+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;setContent(await r.json(),true);$("#status").textContent="已載入網站內容"+(g.token?"":"（發布前請先設定 GitHub）")}
+  catch(e){setContent({},true);$("#status").textContent="找不到 content.json，可用「匯入」載入備份"}
+  if(!g.token)$("#gh").open=true}
+boot();
+})();
+</script>
+</body>
+</html>

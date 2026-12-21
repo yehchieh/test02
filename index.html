@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eeeeec">
+<title>Design for a Better Life. | Portfolio</title>
+<style>
+
+:root{--ink:#171717;--muted:#767676;--paper:#fafaf9;--pad:clamp(22px,4.8vw,100px);--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:22px}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Avenir Next","Century Gothic",Futura,Arial,sans-serif;-webkit-font-smoothing:antialiased}button,a{-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid #525252;outline-offset:5px}[hidden]{display:none!important}.hero{min-height:clamp(360px,27.4vw,560px);position:relative;background:#e4e1df;overflow:hidden;isolation:isolate}.hero-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center;z-index:-1}.header{position:relative;display:flex;align-items:center;justify-content:space-between;padding:clamp(22px,1.8vw,40px) var(--pad) 0;z-index:3}.logo{display:flex;width:clamp(54px,4.3vw,78px);height:36px;align-items:center;color:#414141}.logo svg{width:100%;height:auto}.nav{display:flex;gap:clamp(24px,3vw,56px);align-items:center}.nav a{position:relative;font-size:clamp(12px,.9vw,16px);letter-spacing:.11em;font-weight:600;padding:10px 0}.nav a:after{content:"";position:absolute;bottom:3px;left:-9px;right:-9px;height:1.5px;background:currentColor;transform:scaleX(0);transition:transform .35s var(--ease)}.nav a:hover:after,.nav a.active:after{transform:scaleX(1)}.menu{display:none;border:0;background:none;font-size:26px}.hero-copy{padding:clamp(40px,4.6vw,92px) var(--pad) 34px;max-width:62%;animation:enter .9s var(--ease) both}.hero h1{margin:0;font-size:clamp(48px,5.15vw,104px);line-height:.92;letter-spacing:-.06em;font-weight:500}.hero p{color:var(--muted);font-size:clamp(17px,1.39vw,27px);line-height:1.15;letter-spacing:.01em;margin:clamp(21px,1.6vw,32px) 0 0}.scroll-cue{display:flex;align-items:center;width:184px;gap:12px;border:0;background:none;padding:14px 0;margin-top:30px}.scroll-cue:before{content:"";height:1px;background:#777;flex:1;transition:transform .35s var(--ease);transform-origin:left}.scroll-cue:after{content:"";width:9px;height:9px;border-radius:50%;background:#454545;transition:transform .35s var(--ease)}.scroll-cue:hover:after{transform:translateX(5px)}.works{padding:clamp(26px,2.25vw,48px) var(--pad) clamp(34px,2.65vw,54px)}.section-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}.section-title{display:flex;align-items:center;gap:clamp(14px,1.6vw,30px);margin:0;font-size:clamp(20px,1.45vw,30px);font-weight:650;letter-spacing:.04em}.section-title:before{content:"";width:clamp(35px,8vw,132px);height:1px;background:#6e6e6e}.view-all{border:0;background:none;display:flex;align-items:center;gap:12px;white-space:nowrap;letter-spacing:.02em;font-size:13px;padding:8px 0;color:#555}.arrow{font-size:24px;font-weight:300;transition:transform .3s var(--ease)}.view-all:hover .arrow{transform:translateX(6px)}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1vw,22px)}.work{display:block;text-align:left;border:0;padding:0;background:none;min-width:0;animation:enter .8s var(--ease) backwards}.work:nth-child(2){animation-delay:.08s}.work:nth-child(3){animation-delay:.16s}.work:nth-child(4){animation-delay:.24s}.work-img{position:relative;overflow:hidden;border-radius:12px;background:#d5d3d3;aspect-ratio:1/1}.work-img img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(.9) brightness(.8);transition:filter .6s var(--ease),transform .6s var(--ease)}.work-img:after{content:"↗";position:absolute;right:12px;top:12px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.9);font-size:19px;opacity:0;transform:translateY(7px);transition:.3s var(--ease)}.work:hover .work-img img,.work:focus-visible .work-img img{filter:none;transform:scale(1.05)}.work:hover .work-img:after,.work:focus-visible .work-img:after{opacity:1;transform:none}.work-label{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);padding:7px 13px;border-radius:100px;background:rgba(250,250,249,.92);color:var(--ink);font-size:clamp(11px,.85vw,15px);font-weight:600;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transform:translateY(14px);transition:opacity .6s var(--ease),transform .6s var(--ease)}.work:hover .work-label,.work:focus-visible .work-label{opacity:1;transform:none}@media(hover:none){.work-img img{filter:none}.work-label{opacity:1;transform:none}}.footer{background:#2e2e2e;color:#fff;display:flex;align-items:center;gap:clamp(20px,2.5vw,45px);padding:clamp(24px,2.1vw,45px) var(--pad);min-height:105px}.footer h2{font-size:clamp(17px,1.4vw,25px);letter-spacing:.11em;font-weight:600;margin:0;white-space:nowrap}.footer-copy{padding-left:clamp(20px,2.5vw,45px);border-left:1px solid #777;font-size:clamp(12px,.95vw,18px);color:#c7c7c7;min-height:40px;display:flex;align-items:center}.socials{display:flex;align-items:center;gap:clamp(16px,2vw,36px);margin-left:auto}.socials button{border:0;background:none;color:#fff;padding:5px;display:grid;place-items:center;transition:transform .25s,opacity .25s}.socials button:hover{transform:translateY(-4px);opacity:.7}.socials svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.panel{padding:50px var(--pad);border-top:1px solid #dededb;background:#f1f0ed;animation:enter .5s var(--ease) both}.panel h2{font-size:clamp(30px,4vw,62px);font-weight:500;letter-spacing:-.04em;margin:0 0 16px}.panel p{white-space:pre-line;color:#626262;font-size:17px;line-height:1.7;max-width:680px}.filterbar{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 22px}.filter{border:1px solid #c9c9c5;border-radius:100px;background:transparent;padding:7px 14px;font-size:13px}.filter.active{background:#2e2e2e;color:white;border-color:#2e2e2e}.work[hidden],.filterbar[hidden]{display:none}dialog{border:0;padding:0;width:min(800px,calc(100% - 32px));max-height:90vh;border-radius:16px;background:var(--paper);color:var(--ink);overflow:auto;box-shadow:0 25px 90px #0004}dialog[open]{animation:modal-in .35s var(--ease) both}dialog::backdrop{background:#17171799;backdrop-filter:blur(5px)}.dialog-top{position:relative}.dialog-art{aspect-ratio:1.9;overflow:hidden;background:#deddda}.dialog-art:empty{display:none}.dialog-art img{width:100%;height:100%;display:block;object-fit:contain}.close{position:absolute;right:15px;top:15px;border:0;border-radius:50%;width:38px;height:38px;background:#fff;color:#191919;font-size:25px;z-index:1}.details{padding:30px;min-height:140px}.details .eyebrow{font-size:12px;color:#777;letter-spacing:.13em}.details h2{font-size:clamp(26px,5vw,45px);letter-spacing:-.04em;margin:10px 0;font-weight:500}.details p{color:#666;line-height:1.65}.contact-link{display:inline-block;padding:10px 14px;border:1px solid #888;border-radius:5px;margin-top:10px}.contact-link:hover{background:#e6e6e2}.detail-actions{display:flex;justify-content:space-between;border-top:1px solid #ddd;margin-top:22px;padding-top:15px;gap:12px}.detail-actions button{border:0;background:none;padding:6px 0;font-size:14px}.detail-actions button:hover{text-decoration:underline}@keyframes enter{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}@keyframes modal-in{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+@media(max-width:1000px){.hero{min-height:380px}.hero-art{width:120%;left:-12%}.hero-copy{max-width:75%;padding-top:65px}.hero h1{font-size:clamp(46px,6.6vw,70px)}.works{padding-top:30px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 15px}}
+@media(max-width:600px){:root{--pad:22px}.hero{min-height:0;display:flex;flex-direction:column}.header{padding-top:20px}.logo{width:52px;height:28px}.menu{display:block;line-height:1;padding:8px}.nav{display:none;position:absolute;top:64px;right:var(--pad);left:var(--pad);background:#fafaf9f5;box-shadow:0 10px 35px #0002;border-radius:10px;flex-direction:column;align-items:stretch;padding:12px 20px;gap:2px}.nav.open{display:flex}.nav a:after{left:0;right:auto;width:45px}.hero-art{position:relative;width:100%;height:auto;aspect-ratio:1.65;left:auto;inset:auto;order:3;margin-top:-24px;object-fit:cover;object-position:right;z-index:-1}.hero-copy{max-width:none;padding:48px var(--pad) 0}.hero h1{font-size:clamp(40px,10.6vw,65px);line-height:.98}.hero p{font-size:17px;margin-top:19px}.scroll-cue{margin-top:14px;width:130px;position:relative;z-index:2}.section-title{font-size:18px;gap:10px}.section-title:before{width:24px}.view-all{font-size:11px;gap:5px}.works{padding-top:25px;padding-bottom:32px}.cards{gap:19px 12px}.work-img{border-radius:8px}.work-label{font-size:10px;left:8px;bottom:8px;padding:5px 9px;max-width:calc(100% - 16px)}.footer{flex-wrap:wrap;gap:13px;padding:26px var(--pad)}.footer h2{width:100%}.footer-copy{border-left:0;padding-left:0;min-height:0;flex:1}.socials{gap:9px;margin-left:0}.socials svg{width:19px;height:19px}.details{padding:24px}.panel{padding:34px var(--pad)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+body.loading .hero-copy,body.loading .cards,body.loading .footer>*{visibility:hidden}.empty-note{grid-column:1/-1;color:var(--muted);font-size:14px;padding:30px 0}.details p.description{white-space:pre-line}
+.hero-art.missing,.work-img img.missing,.dialog-art img.missing{opacity:0}
+
+</style>
+</head>
+<body class="loading">
+<main id="home">
+<section class="hero" aria-label="Introduction">
+<img class="hero-art" alt="" data-bind="heroImage">
+<header class="header"><a class="logo" href="#home" aria-label="Home"><svg viewBox="0 0 76 39"><path fill="currentColor" d="M2 38C2 15 16 1 38 1V12C38 28 22 38 2 38ZM40 38V23C40 9 52 1 75 1V38Z"/></svg></a>
+<button class="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation">☰</button><nav class="nav" id="navigation" aria-label="Primary"><a href="#home" class="active">HOME</a><a href="#about">ABOUT</a><a href="#works">WORKS</a><a href="#contact">CONTACT</a></nav></header>
+<div class="hero-copy"><h1 data-bind="heroTitle"></h1><p data-bind="heroSubtitle"></p><button class="scroll-cue" aria-label="Explore selected works"></button></div>
+</section>
+<section class="panel" id="about" hidden><h2 data-bind="aboutTitle"></h2><div data-bind="aboutBody"></div></section>
+<section class="works" id="works">
+<div class="section-head"><h2 class="section-title"><span id="works-title">SELECTED WORKS</span></h2><button class="view-all" aria-expanded="false">VIEW ALL <span class="arrow" aria-hidden="true">⟶</span></button></div>
+<div class="filterbar" hidden aria-label="Filter works"></div>
+<div class="cards"></div>
+</section>
+</main>
+<footer class="footer" id="contact"><h2 data-bind="footerHeading"></h2><div class="footer-copy" data-bind="footerText"></div><div class="socials">
+<button data-contact="Instagram" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.5"/><circle cx="18" cy="6" r=".8" fill="currentColor" stroke="none"/></svg></button>
+<button data-contact="Behance" aria-label="Behance"><svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M2 5h7c5 0 5 6.5 2 7 4 .8 4 7-1 7H2V5zm3 3v3h3.5a1.5 1.5 0 0 0 0-3H5zm0 5.5V16h4a1.4 1.4 0 1 0 0-2.8H5zM16 6h6v1.5h-6zM23 14.7h-7.5c.3 3.2 4.3 3.2 4.9 1.3h2.3c-.9 5-9.5 4.5-9.5-1.3 0-7 10-7 9.8 0zm-7.5-1.6h5.1c-.3-2.5-4.8-2.5-5.1 0z"/></svg></button>
+<button data-contact="Email" aria-label="Email"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg></button>
+</div></footer>
+<dialog id="detail" aria-labelledby="detail-title"><div class="dialog-top"><button class="close" aria-label="Close details">×</button><div class="dialog-art"></div></div><div class="details"><div class="eyebrow"></div><h2 id="detail-title"></h2><p class="description"></p><div class="contact-action"></div><div class="detail-actions"><button class="prev">← Previous</button><button class="next">Next →</button></div></div></dialog>
+
+<!-- 備用內容：只有在讀不到 content.json 時才會用到（例如直接雙擊開啟檔案）。平常請用後台 admin.html 修改內容。 -->
+<script type="application/json" id="fallback-content">{"site": {"title": "Design for a Better Life. | Portfolio"}, "hero": {"title": "Design\nfor a Better Life.", "subtitle": "Explore my ideas, creations\nand design journey.", "imageAlt": "Sculptural white geometric forms on a softly lit surface"}, "about": {"title": "About", "body": "Design for a better life. I explore the relationship between people, objects and visual experiences through product, graphic, 3D and packaging design.\n\nFrom observations to concepts and finished objects, this portfolio brings together different approaches to everyday design."}, "categories": ["Product", "Graphic", "3D", "Packaging"], "works": [{"id": "w1", "photo": "01", "title": "Product Design", "category": "Product", "desc": "A minimal desktop organizer designed to bring a sense of order and simplicity to everyday routines.", "alt": "White desktop organizer", "featured": true}, {"id": "w2", "photo": "02", "title": "Graphic Design", "category": "Graphic", "desc": "An exploration of warm colors, organic shapes and visual rhythm through a floral graphic composition.", "alt": "Abstract warm-colored floral graphic print", "featured": true}, {"id": "w3", "photo": "03", "title": "3D Design", "category": "3D", "desc": "An exploration of sculptural form, ergonomic proportions and material finish through a product visualization.", "alt": "Dark metallic hair dryer concept", "featured": true}, {"id": "w4", "photo": "04", "title": "Packaging", "category": "Packaging", "desc": "A minimalist packaging study focusing on proportion, structure and subtle material expression.", "alt": "Two minimal white packaging boxes", "featured": true}], "footer": {"heading": "LET’S CONNECT.", "text": "Thank you for visiting my portfolio."}, "contact": {"instagram": "", "behance": "", "email": ""}}</script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const nav=$(".nav"),menu=$(".menu"),about=$("#about"),allBtn=$(".view-all"),filterBar=$(".filterbar"),cardsBox=$(".cards");
+const dialog=$("#detail"),art=dialog.querySelector(".dialog-art"),eyebrow=dialog.querySelector(".eyebrow"),title=dialog.querySelector("h2"),desc=dialog.querySelector(".description"),actions=dialog.querySelector(".detail-actions"),contactAction=dialog.querySelector(".contact-action");
+let C=null,all=false,filter="all",current=0,lastFocus=null;
+
+/* ---------- helpers ---------- */
+function safeSrc(u){u=String(u||"").trim();if(!u)return"";if(/^https:\/\//i.test(u)||/^data:image\//i.test(u)||/^blob:/i.test(u))return u;if(/^[a-z][a-z0-9+.-]*:/i.test(u)||u.startsWith("//"))return"";return u;}
+function setLines(el,text){el.replaceChildren();String(text||"").split("\n").forEach((line,i)=>{if(i)el.append(document.createElement("br"));el.append(line)});}
+function pad(n){return String(n).padStart(2,"0")}
+/* 照片資料夾：photos/<名稱>.jpg|png|webp|svg … 依序嘗試，找到第一個存在的檔案 */
+const EXTS=["jpg","JPG","jpeg","JPEG","png","PNG","webp","svg"],found=new Map();
+function photoList(key){key=String(key||"").trim();if(!key)return[];if(/^https:\/\//i.test(key))return[key];if(/\.[a-z0-9]{2,5}$/i.test(key))return[safeSrc(key.includes("/")?key:"photos/"+key)];return EXTS.map(e=>"photos/"+key+"."+e)}
+function setPhoto(el,key){const list=found.has(key)?[found.get(key)]:photoList(key);let i=0;el.onload=()=>{found.set(key,list[i])};el.onerror=()=>{i++;if(i<list.length)el.src=list[i];else{el.onerror=null;el.removeAttribute("src");el.classList.add("missing")}};el.classList.remove("missing");if(list.length)el.src=list[0];else el.classList.add("missing")}
+function img(key,alt){const i=document.createElement("img");i.alt=alt||"";i.decoding="async";setPhoto(i,key);return i}
+function contactUrl(name){const c=(C&&C.contact)||{};if(name==="Email"){const e=String(c.email||"").trim();return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)?"mailto:"+e:""}const u=String(c[name.toLowerCase()]||"").trim();return /^https:\/\//i.test(u)?u:""}
+
+/* ---------- render ---------- */
+function render(content){
+  C=content;
+  if(C.site&&C.site.title)document.title=C.site.title;
+  const h=C.hero||{},a=C.about||{},f=C.footer||{};
+  const heroImg=$('[data-bind="heroImage"]');heroImg.alt=h.imageAlt||"";setPhoto(heroImg,h.photo||"hero");
+  setLines($('[data-bind="heroTitle"]'),h.title);
+  setLines($('[data-bind="heroSubtitle"]'),h.subtitle);
+  $('[data-bind="aboutTitle"]').textContent=a.title||"About";
+  const body=$('[data-bind="aboutBody"]');body.replaceChildren();
+  String(a.body||"").split(/\n\s*\n/).filter(Boolean).forEach(p=>{const el=document.createElement("p");el.textContent=p.trim();body.append(el)});
+  $('[data-bind="footerHeading"]').textContent=f.heading||"";
+  $('[data-bind="footerText"]').textContent=f.text||"";
+  // filters
+  const works=C.works||[];
+  const used=(C.categories||[]).filter(c=>works.some(w=>w.category===c));
+  if(filter!=="all"&&!used.includes(filter))filter="all";
+  filterBar.replaceChildren(...["all",...used].map(c=>{const b=document.createElement("button");b.className="filter";b.dataset.filter=c;b.textContent=c==="all"?"All":c;b.addEventListener("click",()=>applyFilter(c));return b}));
+  // cards
+  cardsBox.replaceChildren(...works.map((w,i)=>{
+    const b=document.createElement("button");b.className="work";b.dataset.index=i;b.dataset.category=w.category||"";
+    const box=document.createElement("div");box.className="work-img";box.append(img(w.photo||w.image,w.alt));
+    const label=document.createElement("span");label.className="work-label";label.textContent=pad(i+1)+" / "+String(w.title||"").toUpperCase();box.append(label);
+    b.append(box);b.addEventListener("click",()=>showProject(i));b.style.animationDelay=(i%4)*.08+"s";return b}));
+  if(!works.length){const p=document.createElement("p");p.className="empty-note";p.textContent="No works yet.";cardsBox.append(p)}
+  updateVisibility();
+  document.body.classList.remove("loading");
+}
+function featuredSet(){const w=C.works||[];const f=w.map((x,i)=>x.featured?i:-1).filter(i=>i>=0);return new Set(f.length?f:w.slice(0,4).map((_,i)=>i))}
+function visibleIdx(){const w=C.works||[];if(!all){return[...featuredSet()]}return w.map((x,i)=>i).filter(i=>filter==="all"||w[i].category===filter)}
+function updateVisibility(){
+  const vis=new Set(visibleIdx());
+  [...cardsBox.querySelectorAll(".work")].forEach(b=>b.hidden=!vis.has(Number(b.dataset.index)));
+  filterBar.querySelectorAll(".filter").forEach(b=>{const on=b.dataset.filter===filter;b.classList.toggle("active",on);b.setAttribute("aria-pressed",on)});
+}
+function setAll(v){all=v;filterBar.hidden=!all;allBtn.setAttribute("aria-expanded",String(all));allBtn.innerHTML=(all?"SHOW LESS":"VIEW ALL")+' <span class="arrow" aria-hidden="true">⟶</span>';$("#works-title").textContent=all?"ALL WORKS":"SELECTED WORKS";if(!all)filter="all";if(C)updateVisibility();}
+function applyFilter(name){filter=name;updateVisibility()}
+
+/* ---------- navigation ---------- */
+function activate(id){document.querySelectorAll(".nav a").forEach(a=>{const on=a.getAttribute("href")==="#"+id;a.classList.toggle("active",on);if(on)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current")})}
+function closeMenu(){nav.classList.remove("open");menu.setAttribute("aria-expanded","false");menu.setAttribute("aria-label","Open navigation");menu.textContent="☰"}
+menu.addEventListener("click",()=>{if(nav.classList.contains("open"))closeMenu();else{nav.classList.add("open");menu.setAttribute("aria-expanded","true");menu.setAttribute("aria-label","Close navigation");menu.textContent="×"}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
+function route(id,scroll=true){if(!["home","about","works","contact"].includes(id))id="home";about.hidden=id!=="about";if(id==="works")setAll(true);if(id==="home")setAll(false);activate(id);closeMenu();if(scroll)requestAnimationFrame(()=>document.getElementById(id).scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"}))}
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();history.pushState(null,"",a.hash);route(a.hash.slice(1))}));
+window.addEventListener("popstate",()=>route(location.hash.slice(1)||"home"));
+$(".scroll-cue").addEventListener("click",()=>{history.pushState(null,"","#works");route("works")});
+allBtn.addEventListener("click",()=>setAll(!all));
+
+/* ---------- dialog ---------- */
+function openDialog(){if(!dialog.open){lastFocus=document.activeElement;dialog.showModal();document.body.style.overflow="hidden"}dialog.querySelector(".close").focus()}
+function showProject(i){const w=C.works[i];if(!w)return;current=i;art.replaceChildren(img(w.photo||w.image,w.alt));eyebrow.textContent=(all?"WORK":"SELECTED WORK")+" / "+pad(i+1)+(w.category?" · "+String(w.category).toUpperCase():"");title.textContent=w.title||"";desc.textContent=w.desc||"";actions.hidden=visibleIdx().length<2;contactAction.replaceChildren();openDialog()}
+function step(d){const v=visibleIdx();if(!v.length)return;let k=v.indexOf(current);k=(k<0?0:k+d+v.length)%v.length;showProject(v[k])}
+dialog.querySelector(".prev").addEventListener("click",()=>step(-1));dialog.querySelector(".next").addEventListener("click",()=>step(1));
+dialog.querySelector(".close").addEventListener("click",()=>dialog.close());
+dialog.addEventListener("click",e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
+dialog.addEventListener("close",()=>{document.body.style.overflow="";lastFocus?.focus()});
+dialog.addEventListener("keydown",e=>{if(!actions.hidden&&e.key==="ArrowRight")step(1);if(!actions.hidden&&e.key==="ArrowLeft")step(-1)});
+document.querySelectorAll("[data-contact]").forEach(b=>b.addEventListener("click",()=>{const name=b.dataset.contact,url=contactUrl(name);art.replaceChildren();actions.hidden=true;eyebrow.textContent=(C.footer&&C.footer.heading)||"LET’S CONNECT";title.textContent=name;contactAction.replaceChildren();if(url){desc.textContent="Connect with me on "+name+".";const a=document.createElement("a");a.className="contact-link";a.href=url;a.textContent=name==="Email"?"Send email":"Open profile ↗";if(name!=="Email"){a.target="_blank";a.rel="noopener noreferrer"}contactAction.append(a)}else{desc.textContent="This contact link has not been set up yet."}openDialog()}));
+
+/* ---------- load ---------- */
+const inPreview=window.parent!==window&&new URLSearchParams(location.search).has("preview");
+if(inPreview){
+  window.addEventListener("message",e=>{if(e.source!==window.parent||e.origin!==location.origin&&!(location.origin==="null"))return;const d=e.data;if(d&&d.type==="portfolio-preview"&&d.content){render(d.content);if(d.focus)route(d.focus,true)}});
+  window.parent.postMessage({type:"portfolio-ready"},"*");
+}
+function fallback(){try{return JSON.parse(document.getElementById("fallback-content").textContent)}catch(e){return{works:[]}}}
+const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),5000);
+fetch("content.json?v="+Date.now(),{cache:"no-store",signal:ctrl.signal}).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(fallback).then(c=>{clearTimeout(timer);if(!C)render(c);if(location.hash)route(location.hash.slice(1))});
+setAll(false);
+})();
+</script>
+</body>
+</html>

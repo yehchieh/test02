@@ -1,0 +1,67 @@
+{
+  "site": {
+    "title": "Design for a Better Life. | Portfolio"
+  },
+  "hero": {
+    "title": "Design\nfor a Better Life.",
+    "subtitle": "Explore my ideas, creations\nand design journey.",
+    "imageAlt": "Sculptural white geometric forms on a softly lit surface"
+  },
+  "about": {
+    "title": "About",
+    "body": "Design for a better life. I explore the relationship between people, objects and visual experiences through product, graphic, 3D and packaging design.\n\nFrom observations to concepts and finished objects, this portfolio brings together different approaches to everyday design."
+  },
+  "categories": [
+    "Product",
+    "Graphic",
+    "3D",
+    "Packaging"
+  ],
+  "works": [
+    {
+      "id": "w1",
+      "photo": "01",
+      "title": "Product Design",
+      "category": "Product",
+      "desc": "A minimal desktop organizer designed to bring a sense of order and simplicity to everyday routines.",
+      "alt": "White desktop organizer",
+      "featured": true
+    },
+    {
+      "id": "w2",
+      "photo": "02",
+      "title": "Graphic Design",
+      "category": "Graphic",
+      "desc": "An exploration of warm colors, organic shapes and visual rhythm through a floral graphic composition.",
+      "alt": "Abstract warm-colored floral graphic print",
+      "featured": true
+    },
+    {
+      "id": "w3",
+      "photo": "03",
+      "title": "3D Design",
+      "category": "3D",
+      "desc": "An exploration of sculptural form, ergonomic proportions and material finish through a product visualization.",
+      "alt": "Dark metallic hair dryer concept",
+      "featured": true
+    },
+    {
+      "id": "w4",
+      "photo": "04",
+      "title": "Packaging",
+      "category": "Packaging",
+      "desc": "A minimalist packaging study focusing on proportion, structure and subtle material expression.",
+      "alt": "Two minimal white packaging boxes",
+      "featured": true
+    }
+  ],
+  "footer": {
+    "heading": "LET’S CONNECT.",
+    "text": "Thank you for visiting my portfolio."
+  },
+  "contact": {
+    "instagram": "",
+    "behance": "",
+    "email": ""
+  }
+}

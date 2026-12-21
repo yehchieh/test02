@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="460" viewBox="0 0 1672 460" preserveAspectRatio="xMaxYMid slice">
+<defs>
+<linearGradient id="wall" x1="0" y1="0" x2="1" y2=".25"><stop stop-color="#f2f0ef"/><stop offset=".52" stop-color="#e7e4e2"/><stop offset="1" stop-color="#c9c6c3"/></linearGradient>
+<linearGradient id="circleWall" x1=".06" y1="0" x2="1" y2=".6"><stop stop-color="#e2dfdc"/><stop offset="1" stop-color="#9e9c9b"/></linearGradient>
+<linearGradient id="floor" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#f6f4f2"/><stop offset="1" stop-color="#c6c2bd"/></linearGradient>
+<radialGradient id="sphere" cx=".24" cy=".2" r=".8"><stop stop-color="#fff"/><stop offset=".35" stop-color="#e9e6e2"/><stop offset=".77" stop-color="#c1bdb7"/><stop offset="1" stop-color="#88827b"/></radialGradient>
+<linearGradient id="cylinder"><stop stop-color="#f7f5f1"/><stop offset=".32" stop-color="#e5e2df"/><stop offset="1" stop-color="#918c85"/></linearGradient>
+<linearGradient id="arch" x1="0" y1=".2" x2="1" y2=".8"><stop stop-color="#f9f6f2"/><stop offset=".35" stop-color="#ccc8c2"/><stop offset="1" stop-color="#a09b94"/></linearGradient>
+<linearGradient id="edge"><stop stop-color="#fff"/><stop offset="1" stop-color="#c3bdb6"/></linearGradient>
+<filter id="blur"><feGaussianBlur stdDeviation="22"/></filter><filter id="shadow"><feGaussianBlur stdDeviation="8"/></filter>
+</defs>
+<path fill="url(#wall)" d="M0 0H1672V460H0z"/>
+<circle cx="748" cy="346" r="450" fill="url(#circleWall)" opacity=".82"/>
+<path d="M-165 -70L290 -70 900 465 320 465Z" fill="#f5f3f2" opacity=".55" filter="url(#blur)"/>
+<path d="M330 -70L405 -70 1150 460 1050 460Z" fill="#fdfbfa" opacity=".25" filter="url(#blur)"/>
+<path d="M0 423Q480 424 750 398L1672 392V460H0Z" fill="url(#floor)"/>
+<ellipse cx="1280" cy="406" rx="385" ry="15" fill="#57514d" opacity=".24" filter="url(#shadow)"/>
+<rect x="1237" y="142" width="182" height="258" rx="6" fill="url(#cylinder)"/>
+<ellipse cx="1328" cy="142" rx="91" ry="6" fill="#d8d4d0"/>
+<ellipse cx="908" cy="400" rx="70" ry="9" fill="#605952" opacity=".5" filter="url(#shadow)"/>
+<circle cx="908" cy="338" r="68" fill="url(#sphere)"/>
+<path d="M977 402V365A160 160 0 0 1 1297 365V402H1227V367A37 37 0 0 0 1153 367V402Z" fill="url(#edge)"/>
+<path d="M1007 402V365A145 145 0 0 1 1297 365V402H1227V367A37 37 0 0 0 1153 367V402Z" fill="url(#arch)"/>
+<path d="M0 414H1672" stroke="#fff" opacity=".32" stroke-width="2"/>
+<rect x="0" y="0" width="690" height="460" fill="url(#wall)" opacity=".08"/>
+</svg>
